@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+  <title>Sistem Pakar CF — Diagnosis Kerusakan Laptop</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <span class="badge">Kelompok 4 • Certainty Factor</span>
+        <span class="team-pill">Agung • Isna • Radit • Ridwan</span>
+      </div>
+
+      <h1>Diagnosis Kerusakan Laptop</h1>
+      <p class="hero-desc">
+        Sistem pakar berbasis web untuk membantu mengidentifikasi
+        kemungkinan gangguan laptop menggunakan metode
+        <strong>Certainty Factor (CF)</strong>.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-ghost" id="open-kb-btn" type="button">
+          Basis Pengetahuan
+        </button>
+        <button class="btn-ghost" id="preset-overheat" type="button">
+          Contoh Pendingin
+        </button>
+        <button class="btn-ghost" id="preset-storage" type="button">
+          Contoh Storage
+        </button>
+        <button class="btn-ghost" id="preset-power" type="button">
+          Contoh Daya
+        </button>
+        <button class="btn-ghost danger" id="reset-btn" type="button">
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>1. Pilih Gejala</h2>
+          <p class="muted">
+            Pilih gejala yang benar-benar dialami. Atur tingkat keyakinan
+            untuk setiap gejala yang dipilih.
+          </p>
+        </div>
+        <span class="badge" id="total-selected-badge">0 / 18 dipilih</span>
+      </div>
+
+      <div class="tools-row">
+        <div class="input-group">
+          <label for="session-label">Nama / Label Pengujian (opsional)</label>
+          <input id="session-label" type="text"
+            placeholder="Contoh: Pengujian laptop 1">
+        </div>
+        <div class="input-group">
+          <label for="search-input">Cari gejala</label>
+          <input id="search-input" type="search"
+            placeholder="Cari panas, RAM, baterai, Wi-Fi...">
+        </div>
+      </div>
+
+      <div class="filter-tabs" id="filter-tabs">
+        <button class="tab active" data-cat="ALL" type="button">Semua</button>
+        <button class="tab" data-cat="D1" type="button">Pendingin</button>
+        <button class="tab" data-cat="D2" type="button">RAM</button>
+        <button class="tab" data-cat="D3" type="button">Storage</button>
+        <button class="tab" data-cat="D4" type="button">OS / Driver</button>
+        <button class="tab" data-cat="D5" type="button">Daya</button>
+        <button class="tab" data-cat="D6" type="button">Perangkat</button>
+      </div>
+
+      <div id="symptoms-list" class="symptoms-grid"></div>
+
+      <p class="form-note">
+        Catatan: gejala yang tidak dipilih tidak dimasukkan sebagai bukti
+        negatif. Sistem ini menggunakan bukti positif.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>2. Proses Diagnosis</h2>
+          <p class="muted">
+            Hasil hanya dapat dihitung jika bobot aturan sudah diisi.
+          </p>
+        </div>
+        <button class="btn-primary" id="diagnose-btn" type="button">
+          Proses Diagnosis
+        </button>
+      </div>
+
+      <div id="diagnosis-status" class="info-box">
+        Pilih gejala terlebih dahulu.
+      </div>
+
+      <div id="result-section" class="hidden">
+        <div id="top-result-box"></div>
+        <div id="bar-chart-box" class="bar-chart"></div>
+        <div id="result-list"></div>
+        <div id="tech-panel" class="tech-panel hidden"></div>
+
+        <div class="result-actions">
+          <button class="btn-outline" id="mode-teknis" type="button">
+            Tampilkan Perhitungan
+          </button>
+          <button class="btn-outline" id="copy-btn" type="button">
+            Salin Hasil
+          </button>
+          <button class="btn-outline" id="print-btn" type="button">
+            Cetak / PDF
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>3. Riwayat Konsultasi</h2>
+          <p class="muted">Disimpan secara lokal di browser ini.</p>
+        </div>
+        <div class="action-group">
+          <button class="btn-outline btn-sm" id="export-csv-btn" type="button">
+            Export CSV
+          </button>
+          <button class="btn-secondary btn-sm" id="clear-history-btn" type="button">
+            Hapus Riwayat
+          </button>
+        </div>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+
+    <footer class="app-footer">
+      <strong>Sistem Pakar Certainty Factor</strong>
+      <span>Kelompok 4 • Versi pengembangan enam kategori</span>
+      <span>Berjalan secara lokal di browser</span>
+    </footer>
+  </main>
+
+  <!-- Modal basis pengetahuan -->
+  <div id="kb-modal" class="modal-backdrop hidden"
+       role="dialog" aria-modal="true" aria-labelledby="kb-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h2 id="kb-title">Basis Pengetahuan</h2>
+          <p class="muted">
+            Bobot CF pakar harus ditetapkan berdasarkan sumber yang dapat
+            dipertanggungjawabkan.
+          </p>
+        </div>
+        <button class="btn-secondary btn-sm" id="close-kb-btn" type="button">
+          Tutup
+        </button>
+      </div>
+
+      <div class="warning-box">
+        <strong>Perhatian:</strong> seluruh bobot awal sengaja dikosongkan.
+        Jangan mengisi nilai berdasarkan perkiraan. Masukkan nilai hanya
+        setelah memperoleh dasar dari pakar atau literatur yang relevan.
+        Nilai yang dimasukkan di sini akan tersimpan di browser ini.
+      </div>
+
+      <h3>Kategori Diagnosis</h3>
+      <div id="kb-diagnoses" class="diagnosis-grid"></div>
+
+      <h3>Aturan IF-THEN dan Bobot CF Pakar</h3>
+      <p class="muted small">
+        Nilai harus berada di antara 0 dan 1. Kolom sumber wajib diisi
+        agar nilai dapat disimpan.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Aturan</th>
+              <th>Gejala</th>
+              <th>Diagnosis</th>
+              <th>CF Pakar</th>
+              <th>Sumber / dasar nilai</th>
+            </tr>
+          </thead>
+          <tbody id="kb-rules"></tbody>
+        </table>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" id="save-kb-btn" type="button">
+          Simpan Basis Pengetahuan
+        </button>
+        <button class="btn-outline" id="reset-kb-btn" type="button">
+          Kosongkan Semua Bobot
+        </button>
+      </div>
+      <p id="kb-message" class="muted small" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+</body>
+</html>

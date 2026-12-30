@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistem Pakar Diagnosis Penyakit Pencernaan menggunakan metode Certainty Factor.">
+  <title>Sistem Pakar Penyakit Pencernaan</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="knowledge-base.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar-content">
+      <a href="#" class="brand">
+        <span class="brand-icon">✚</span>
+        <span>MedExpert</span>
+      </a>
+      <span class="method-label">CERTAINTY FACTOR</span>
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <section class="hero">
+      <div class="hero-badge">SISTEM PAKAR KESEHATAN</div>
+      <h1>Diagnosis Penyakit<br><span>Pencernaan Manusia</span></h1>
+      <p>
+        Pilih gejala yang Anda alami, tentukan tingkat keyakinan,
+        dan sistem akan menghitung hasil berdasarkan metode
+        Certainty Factor.
+      </p>
+    </section>
+
+    <section class="notice">
+      <span class="notice-icon">ⓘ</span>
+      <p>
+        Sistem ini merupakan alat bantu informasi berdasarkan
+        basis pengetahuan penelitian. Hasil bukan pengganti
+        pemeriksaan dan diagnosis dokter.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="step-label">LANGKAH 01</span>
+          <h2>Pilih Gejala</h2>
+          <p>Pilih gejala yang sedang Anda alami.</p>
+        </div>
+        <span class="counter" id="selected-count">0 dipilih</span>
+      </div>
+
+      <div class="search-wrapper">
+        <input
+          type="search"
+          id="search-symptom"
+          placeholder="Cari gejala..."
+          aria-label="Cari gejala"
+        >
+      </div>
+
+      <div class="symptom-list" id="symptom-list">
+        <p class="loading-message">Memuat daftar gejala...</p>
+      </div>
+
+      <div class="selection-footer">
+        <span id="selection-info">Belum ada gejala dipilih</span>
+        <button type="button" class="text-button" id="reset-button">
+          Reset pilihan
+        </button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="step-label">LANGKAH 02</span>
+          <h2>Tingkat Keyakinan</h2>
+          <p>
+            Tentukan seberapa yakin Anda terhadap setiap gejala
+            yang dipilih.
+          </p>
+        </div>
+      </div>
+
+      <div class="confidence-guide">
+        <div>
+          <span class="confidence-dot dot-one"></span>
+          <span>Mungkin</span>
+          <strong>40%</strong>
+        </div>
+        <div>
+          <span class="confidence-dot dot-two"></span>
+          <span>Cukup yakin</span>
+          <strong>60%</strong>
+        </div>
+        <div>
+          <span class="confidence-dot dot-three"></span>
+          <span>Yakin</span>
+          <strong>80%</strong>
+        </div>
+        <div>
+          <span class="confidence-dot dot-four"></span>
+          <span>Sangat yakin</span>
+          <strong>100%</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="action-area">
+      <button type="button" id="diagnose-button" class="primary-button">
+        Hitung Hasil Diagnosis
+        <span>→</span>
+      </button>
+      <p>Pastikan gejala dan tingkat keyakinan sudah sesuai.</p>
+    </div>
+
+    <section id="result-section" class="panel result-panel" hidden>
+      <div class="section-heading">
+        <div>
+          <span class="step-label">HASIL ANALISIS</span>
+          <h2>Hasil Diagnosis</h2>
+          <p>Urutan hasil berdasarkan nilai CF tertinggi.</p>
+        </div>
+      </div>
+
+      <div id="result-content"></div>
+
+      <div class="result-disclaimer">
+        Hasil perhitungan merupakan estimasi berdasarkan
+        aturan dan bobot dalam basis pengetahuan. Hasil ini
+        tidak memastikan kondisi medis seseorang.
+      </div>
+
+      <button type="button" class="secondary-button" id="repeat-button">
+        Ulangi Diagnosis
+      </button>
+    </section>
+
+    <section class="panel information-panel">
+      <h2>Informasi Sistem</h2>
+      <div class="information-grid">
+        <div>
+          <strong>6</strong>
+          <span>Penyakit</span>
+        </div>
+        <div>
+          <strong>30</strong>
+          <span>Gejala</span>
+        </div>
+        <div>
+          <strong>CF</strong>
+          <span>Metode</span>
+        </div>
+      </div>
+      <p>
+        Referensi utama: Suarnatha dan Gunawan (2022),
+        CoSciTech, Vol. 3 No. 2, halaman 73–80.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Sistem Pakar Diagnosis Penyakit Pencernaan</p>
+      <p>Metode Certainty Factor | 2026</p>
+    </div>
+  </footer>
+</body>
+</html>

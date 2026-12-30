@@ -1,0 +1,11 @@
+
+{
+  "name": "cf-pencernaan",
+  "version": "1.0.0",
+  "description": "Sistem Pakar Diagnosis Penyakit Pencernaan dengan Certainty Factor",
+  "main": "knowledge-base.js",
+  "scripts": {
+    "test": "node --test test.js"
+  },
+  "private": true
+}

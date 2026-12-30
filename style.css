@@ -1,0 +1,943 @@
+
+/* =====================================================
+   1. RESET DAN VARIABEL
+===================================================== */
+
+:root {
+  --primary: #16866f;
+  --primary-dark: #106b59;
+  --primary-light: #e8f5f1;
+
+  --secondary: #f3faf7;
+  --background: #f6f9f8;
+  --surface: #ffffff;
+
+  --text: #20312d;
+  --text-muted: #71817b;
+
+  --border: #dce8e3;
+  --danger: #d94848;
+  --success: #16866f;
+
+  --shadow:
+    0 8px 28px rgba(25, 65, 52, 0.07);
+
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
+  font-family:
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  line-height: 1.6;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* =====================================================
+   2. TOPBAR / HEADER
+===================================================== */
+
+.topbar,
+.header {
+  width: 100%;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-content,
+.nav {
+  width: min(1120px, calc(100% - 40px));
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--primary-dark);
+  font-size: 19px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.method-label {
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =====================================================
+   3. HERO
+===================================================== */
+
+.hero {
+  padding: 75px 20px;
+  background:
+    linear-gradient(
+      135deg,
+      #e8f5f1 0%,
+      #f6fbf8 55%,
+      #ffffff 100%
+    );
+}
+
+.hero-content {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 7px 14px;
+  border-radius: 30px;
+  background: #d9f0e8;
+  color: var(--primary-dark);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin-bottom: 18px;
+  color: #173c32;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.2;
+}
+
+.hero p {
+  max-width: 680px;
+  margin: 0 auto 25px;
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.btn,
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 12px 23px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn:hover,
+.primary-button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+   4. SECTION UMUM
+===================================================== */
+
+.section {
+  padding: 65px 0;
+}
+
+.section-heading {
+  max-width: 700px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  margin-bottom: 10px;
+  color: #173c32;
+  font-size: clamp(24px, 4vw, 34px);
+}
+
+.section-heading p {
+  color: var(--text-muted);
+}
+
+.step-label {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.steps-grid,
+.information-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.step-card,
+.information-card {
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.step-card h3,
+.information-card h3 {
+  margin-bottom: 8px;
+  color: var(--primary-dark);
+}
+
+.step-card p,
+.information-card p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* =====================================================
+   5. PANEL KONSULTASI
+===================================================== */
+
+.consultation-section {
+  padding: 60px 0;
+}
+
+.panel,
+.consultation-card {
+  width: min(900px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.consultation-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.consultation-top h2 {
+  font-size: 23px;
+}
+
+.counter,
+.selected-counter {
+  padding: 8px 13px;
+  border-radius: 30px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =====================================================
+   6. PENCARIAN GEJALA
+===================================================== */
+
+.search-wrapper {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.search-wrapper input,
+#search-symptom {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  background: #ffffff;
+  color: var(--text);
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-wrapper input:focus,
+#search-symptom:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(22, 134, 111, 0.12);
+}
+
+/* =====================================================
+   7. DAFTAR GEJALA
+===================================================== */
+
+.symptom-list,
+#symptom-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.symptom-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #ffffff;
+  transition:
+    border 0.2s ease,
+    background 0.2s ease;
+}
+
+.symptom-item:has(.symptom-checkbox:checked) {
+  border-color: var(--primary);
+  background: #f5fbf8;
+}
+
+.symptom-main {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.symptom-checkbox {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.symptom-description {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.symptom-label {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.symptom-code {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.confidence-control {
+  width: 190px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.confidence-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.confidence-select,
+.confidence-control select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.confidence-select:focus,
+.confidence-control select:focus {
+  border-color: var(--primary);
+}
+
+.confidence-select:disabled {
+  background: #f0f3f2;
+  color: #9aa7a2;
+  cursor: not-allowed;
+}
+
+.empty-search {
+  padding: 30px 15px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* =====================================================
+   8. INFORMASI DAN TOMBOL KONSULTASI
+===================================================== */
+
+.selection-footer {
+  margin-top: 20px;
+  padding: 13px 15px;
+  border-radius: 9px;
+  background: var(--secondary);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+#selection-info {
+  color: var(--text-muted);
+}
+
+.action-area,
+.consultation-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.primary-button,
+#diagnose-button {
+  min-width: 160px;
+}
+
+#reset-button,
+#repeat-button {
+  min-height: 46px;
+  padding: 11px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text);
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+#reset-button:hover,
+#repeat-button:hover {
+  background: #f0f5f2;
+}
+
+/* =====================================================
+   9. BAGIAN HASIL DIAGNOSIS
+===================================================== */
+
+.result-section {
+  padding: 60px 0;
+}
+
+.result-panel,
+#result-section {
+  width: min(900px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.result-heading {
+  margin-bottom: 22px;
+}
+
+.result-heading h2 {
+  margin-bottom: 8px;
+  color: #173c32;
+  font-size: 28px;
+}
+
+.result-summary {
+  margin-bottom: 25px;
+  padding: 25px;
+  border: 1px solid #cfe8dc;
+  border-radius: 14px;
+  background: #eff9f4;
+  text-align: center;
+}
+
+.result-summary-label {
+  margin-bottom: 7px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.result-summary-name {
+  margin-bottom: 5px;
+  color: var(--primary-dark);
+  font-size: 25px;
+}
+
+.result-summary-score {
+  color: var(--primary);
+  font-size: 35px;
+  font-weight: 800;
+}
+
+.result-list-title {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.result-card {
+  margin-bottom: 15px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.result-card .result-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 15px;
+}
+
+.result-rank {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-weight: 800;
+}
+
+.result-disease-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.result-disease-name {
+  color: var(--text);
+  font-size: 17px;
+}
+
+.result-disease-code {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.result-score {
+  color: var(--primary);
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e9efec;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+  transition: width 0.4s ease;
+}
+
+.result-details {
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.rule-detail {
+  margin: 9px 0 0 18px;
+}
+
+.rule-detail li {
+  margin-bottom: 5px;
+}
+
+.no-result {
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.no-result h3 {
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.no-result p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.result-disclaimer {
+  margin-top: 20px;
+  padding: 15px;
+  border-left: 4px solid #d7a545;
+  border-radius: 7px;
+  background: #fff9e9;
+  color: #79622e;
+  font-size: 12px;
+}
+
+/* =====================================================
+   10. INFORMASI DAN DISCLAIMER
+===================================================== */
+
+.information-panel {
+  padding: 55px 0;
+  background: #edf6f2;
+}
+
+.information-panel h2 {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.information-grid {
+  width: min(1000px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.disclaimer {
+  margin-top: 25px;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.result-disclaimer {
+  line-height: 1.7;
+}
+
+/* =====================================================
+   11. FOOTER
+===================================================== */
+
+.footer {
+  padding: 25px 20px;
+  background: #173c32;
+  color: #dcebe5;
+  font-size: 13px;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* =====================================================
+   12. RESPONSIVE TABLET
+===================================================== */
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 55px 20px;
+  }
+
+  .steps-grid,
+  .information-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel,
+  .consultation-card {
+    padding: 22px;
+  }
+
+  .symptom-item {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .confidence-control {
+    width: 100%;
+  }
+
+  .consultation-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .result-card .result-heading {
+    flex-wrap: wrap;
+  }
+}
+
+/* =====================================================
+   13. RESPONSIVE HP
+===================================================== */
+
+@media (max-width: 480px) {
+  .container,
+  .topbar-content,
+  .nav {
+    width: calc(100% - 28px);
+  }
+
+  .topbar-content,
+  .nav {
+    min-height: 65px;
+  }
+
+  .brand {
+    font-size: 15px;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .method-label {
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+
+  .hero {
+    padding: 45px 15px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .section,
+  .consultation-section,
+  .result-section {
+    padding: 40px 0;
+  }
+
+  .panel,
+  .consultation-card,
+  .result-panel,
+  #result-section {
+    width: calc(100% - 24px);
+  }
+
+  .panel,
+  .consultation-card {
+    padding: 17px;
+  }
+
+  .symptom-item {
+    padding: 13px;
+  }
+
+  .action-area,
+  .consultation-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .action-area button,
+  .consultation-actions button {
+    width: 100%;
+  }
+
+  .result-summary {
+    padding: 20px 12px;
+  }
+
+  .result-summary-name {
+    font-size: 21px;
+  }
+
+  .result-summary-score {
+    font-size: 30px;
+  }
+
+  .result-card {
+    padding: 16px;
+  }
+
+  .result-score {
+    font-size: 17px;
+  }
+}
+
+/* =========================================
+   DETAIL PERHITUNGAN CERTAINTY FACTOR
+========================================= */
+
+.calculation-details {
+  margin-top: 28px;
+  padding: 22px;
+  border: 1px solid #dce8e1;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.calculation-title {
+  margin-bottom: 10px;
+  color: #245c43;
+  font-size: 21px;
+}
+
+.calculation-intro {
+  margin-bottom: 22px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.calculation-subtitle {
+  margin: 22px 0 12px;
+  color: #263b32;
+  font-size: 16px;
+}
+
+.calculation-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.calculation-table th,
+.calculation-table td {
+  padding: 11px;
+  border: 1px solid #dce8e1;
+  text-align: left;
+}
+
+.calculation-table th {
+  background: #edf6f0;
+  color: #245c43;
+}
+
+.calculation-rule-card,
+.calculation-final-card {
+  margin-bottom: 12px;
+  padding: 16px;
+  border: 1px solid #dce8e1;
+  border-radius: 10px;
+  background: #f9fcfa;
+}
+
+.calculation-rule-card h5,
+.calculation-final-card h5 {
+  margin-bottom: 10px;
+  color: #245c43;
+  font-size: 14px;
+}
+
+.calculation-rule-card p,
+.calculation-final-card p {
+  margin: 7px 0;
+  color: #52645a;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.calculation-result {
+  color: #245c43 !important;
+  font-weight: 700;
+}
+
+.calculation-verified {
+  display: inline-block;
+  margin-top: 9px;
+  color: #16834b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.calculation-warning {
+  margin-top: 9px;
+  color: #b45309 !important;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .calculation-details {
+    padding: 14px;
+  }
+
+  .calculation-table {
+    font-size: 11px;
+  }
+
+  .calculation-table th,
+  .calculation-table td {
+    padding: 7px;
+  }
+}

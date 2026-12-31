@@ -1,1 +1,3 @@
-# UAS-cf-ai
+Kenali gejala
+pencernaan dengan
+lebih jelas
